@@ -5,8 +5,8 @@ import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 /**
- * Lazy-loaded image that shows a labelled placeholder (e.g. "[PRODUCT IMAGE 3]")
- * while the real photo is missing or fails to load, so every image slot is easy to spot and swap.
+ * Lazy-loaded image. If the photo can't load it tries `image.fallback`, and if that fails too it shows a
+ * labelled placeholder (e.g. "[PRODUCT IMAGE 3]") so every image slot is easy to spot and swap.
  */
 export function SiteImage({
   image,
@@ -19,17 +19,24 @@ export function SiteImage({
   className?: string;
   priority?: boolean;
 }) {
-  const [failed, setFailed] = useState(false);
+  // 0 = main photo, 1 = fallback photo, 2 = placeholder
+  const [stage, setStage] = useState(0);
   const ref = useRef<HTMLImageElement>(null);
   const { t } = useLang();
+
+  const fail = () => setStage((s) => (s === 0 && image.fallback ? 1 : 2));
+
+  // Reset when a different image is passed in (e.g. the lightbox switching pieces).
+  useEffect(() => setStage(0), [image.src]);
 
   // An image that failed before hydration never fires onError in React, so check once mounted.
   useEffect(() => {
     const el = ref.current;
-    if (el && el.complete && el.naturalWidth === 0) setFailed(true);
-  }, []);
+    if (el && el.complete && el.naturalWidth === 0) fail();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stage]);
 
-  if (failed) {
+  if (stage === 2) {
     return (
       <div
         role="img"
@@ -49,13 +56,14 @@ export function SiteImage({
 
   return (
     <img
+      key={stage}
       ref={ref}
-      src={image.src}
+      src={stage === 1 && image.fallback ? image.fallback : image.src}
       alt={alt}
       loading={priority ? "eager" : "lazy"}
       decoding="async"
       fetchPriority={priority ? "high" : "auto"}
-      onError={() => setFailed(true)}
+      onError={fail}
       className={cn("object-cover", className)}
     />
   );

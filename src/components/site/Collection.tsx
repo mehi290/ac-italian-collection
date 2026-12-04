@@ -10,7 +10,7 @@ import { waLink } from "@/lib/whatsapp";
 import { ExtLink, Ornament, Reveal, SectionHeading, SiteImage, WhatsAppIcon, btnGold } from "./primitives";
 
 export function Gallery() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [active, setActive] = useState<number | null>(null);
   const current = active === null ? null : PRODUCTS[active];
   const currentName = current ? t.products[current.key] : "";
@@ -35,7 +35,7 @@ export function Gallery() {
                     <SiteImage
                       image={p.image}
                       alt={name}
-                      className={cn("w-full transition duration-[1.2s] group-hover:scale-[1.04]", p.tall ? "aspect-[4/5]" : "aspect-square")}
+                      className={cn("w-full transition duration-[1.2s] group-hover:scale-[1.04]", p.tall ? "aspect-[4/5]" : "aspect-[4/3]")}
                     />
                   </button>
                   <figcaption className="flex items-start justify-between gap-3 p-3 sm:p-5">
@@ -44,7 +44,15 @@ export function Gallery() {
                         {t.madeInItaly} 🇮🇹
                       </p>
                       <h3 className="mt-1 text-base leading-snug sm:text-xl">{name}</h3>
+                      {p.period && <p className="mt-1 text-xs text-muted-foreground">{p.period[lang]}</p>}
                       <p className="mt-1 text-xs text-muted-foreground italic sm:text-sm">{t.priceOnRequest}</p>
+                      <button
+                        type="button"
+                        onClick={() => setActive(i)}
+                        className="mt-2 hidden text-xs font-semibold text-gold-deep underline-offset-4 hover:underline sm:inline"
+                      >
+                        {t.viewPiece} {lang === "ar" ? "←" : "→"}
+                      </button>
                     </div>
                     <ExtLink
                       href={waLink(`${t.waIntro} ${name}`)}
@@ -65,12 +73,29 @@ export function Gallery() {
         <DialogContent className="max-w-3xl gap-0 overflow-hidden border-gold/30 bg-ivory p-0">
           {current && (
             <>
-              <SiteImage image={current.image} alt={currentName} className="max-h-[70vh] w-full" />
+              <SiteImage image={current.image} alt={currentName} className="max-h-[60vh] w-full bg-[#d9d9d7] object-contain" />
               <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
                 <div>
                   <p className="eyebrow">{t.madeInItaly} 🇮🇹</p>
                   <DialogTitle className="mt-1 font-serif text-2xl font-medium">{currentName}</DialogTitle>
-                  <DialogDescription className="mt-1 italic">{t.priceOnRequest}</DialogDescription>
+                  {current.description && <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">{current.description[lang]}</p>}
+                  {(current.period || current.dimensions) && (
+                    <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+                      {current.period && (
+                        <div className="flex gap-1.5">
+                          <dt className="font-semibold">{t.periodLabel}:</dt>
+                          <dd className="text-muted-foreground">{current.period[lang]}</dd>
+                        </div>
+                      )}
+                      {current.dimensions && (
+                        <div className="flex gap-1.5">
+                          <dt className="font-semibold">{t.sizeLabel}:</dt>
+                          <dd className="text-muted-foreground">{current.dimensions[lang]}</dd>
+                        </div>
+                      )}
+                    </dl>
+                  )}
+                  <DialogDescription className="mt-2 italic">{t.priceOnRequest}</DialogDescription>
                 </div>
                 <ExtLink href={waLink(`${t.waIntro} ${currentName}`)} className={btnGold}>
                   <WhatsAppIcon className="size-5" />
