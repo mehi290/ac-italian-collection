@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { buildEnquiryMessage, enquirySchema, isValidPhone, waLink } from "@/lib/whatsapp";
+import { buildEnquiryMessage, enquirySchema, isOpenNow, isValidPhone, waLink } from "@/lib/whatsapp";
+
+describe("Opening hours (10 AM – 9 PM Dubai, UTC+4)", () => {
+  it("is open at 10:00 and 20:59 Dubai time, closed at 21:00 and 09:59", () => {
+    expect(isOpenNow(new Date("2026-12-04T06:00:00Z"))).toBe(true); // 10:00 Dubai
+    expect(isOpenNow(new Date("2026-12-04T16:59:00Z"))).toBe(true); // 20:59 Dubai
+    expect(isOpenNow(new Date("2026-12-04T17:00:00Z"))).toBe(false); // 21:00 Dubai
+    expect(isOpenNow(new Date("2026-12-04T05:59:00Z"))).toBe(false); // 09:59 Dubai
+  });
+});
 
 describe("WhatsApp links", () => {
   it("links to the boutique number and encodes the prefilled text", () => {

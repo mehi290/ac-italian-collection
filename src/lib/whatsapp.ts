@@ -7,8 +7,19 @@ export const INSTAGRAM_URL = "https://www.instagram.com/acitaliancollection/";
 export const TIKTOK_URL = "https://www.tiktok.com/@acitaliancollection";
 // Placeholders the owner still has to supply.
 export const GOOGLE_REVIEW_LINK = "GOOGLE_REVIEW_LINK";
-export const MAPS_QUERY =
-  "AC Italian Collection General Trading LLC, Jumeirah Centre, Jumeirah Road, Dubai";
+export const MAPS_QUERY = "AC Italian Collection General Trading LLC, Jumeirah Centre, Dubai";
+// From the Google Business Profile (Jumeirah Centre, 21 14A St, Jumeira First).
+export const GEO = { lat: 25.230356, lng: 55.2629263 } as const;
+export const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${GEO.lat},${GEO.lng}`;
+export const MAP_EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(MAPS_QUERY)}&ll=${GEO.lat},${GEO.lng}&z=17&output=embed`;
+export const OPEN_HOUR = 10;
+export const CLOSE_HOUR = 21;
+
+/** True when the boutique is open (10:00–21:00 every day, Dubai time, UTC+4, no DST). */
+export function isOpenNow(now: Date = new Date()): boolean {
+  const dubaiHour = (now.getUTCHours() + 4) % 24;
+  return dubaiHour >= OPEN_HOUR && dubaiHour < CLOSE_HOUR;
+}
 
 /** Every WhatsApp link on the site goes through here so text is always URL-encoded. */
 export function waLink(text?: string): string {
