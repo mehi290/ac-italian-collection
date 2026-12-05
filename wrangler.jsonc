@@ -1,0 +1,8 @@
+// Cloudflare Workers settings. The build (nitro, cloudflare-module preset) merges this into
+// .output/server/wrangler.json, and `npx wrangler deploy` deploys that generated file.
+// "name" must match the Worker's name in the Cloudflare dashboard.
+{
+  "name": "ac-italian-collection",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"]
+}
