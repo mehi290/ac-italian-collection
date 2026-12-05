@@ -2,14 +2,12 @@ import { Gem, Gift, MessageCircleHeart, Store } from "lucide-react";
 import { useState } from "react";
 
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { GALLERY_PREVIEW, IMAGES, PRODUCTS, type Shape } from "@/lib/content";
+import { GALLERY_PREVIEW, IMAGES, PRODUCTS } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { waLink } from "@/lib/whatsapp";
 
 import { ExtLink, Ornament, Reveal, SectionHeading, SiteImage, WhatsAppIcon, btnGold, btnOutline } from "./primitives";
-
-const SHAPE_CLASS: Record<Shape, string> = { tall: "aspect-[4/5]", square: "aspect-square", wide: "aspect-[4/3]" };
 
 export function Gallery() {
   const { t, lang } = useLang();
@@ -24,12 +22,12 @@ export function Gallery() {
       <div className="mx-auto max-w-7xl">
         <SectionHeading eyebrow={t.galleryEyebrow} title={t.galleryTitle} />
 
-        <div className="masonry mt-14 columns-2 lg:columns-3">
+        <div className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
           {visible.map((p, i) => {
             const name = t.products[p.key];
             return (
-              <Reveal key={p.key} delay={(i % 3) * 80}>
-                <figure className="group overflow-hidden rounded-sm border border-gold/15 bg-card shadow-[0_18px_40px_-28px_rgb(0_0_0/0.35)]">
+              <Reveal key={p.key} delay={(i % 3) * 80} className="h-full">
+                <figure className="group flex h-full flex-col overflow-hidden rounded-sm border border-gold/15 bg-card shadow-[0_18px_40px_-28px_rgb(0_0_0/0.35)]">
                   <button
                     type="button"
                     onClick={() => setActive(i)}
@@ -39,7 +37,7 @@ export function Gallery() {
                     <SiteImage
                       image={p.image}
                       alt={name}
-                      className={cn("w-full transition duration-[1.2s] group-hover:scale-[1.04]", SHAPE_CLASS[p.shape])}
+                      className="aspect-square w-full transition duration-[1.2s] group-hover:scale-[1.04]"
                     />
                   </button>
                   <figcaption className="flex items-start justify-between gap-3 p-3 sm:p-5">
