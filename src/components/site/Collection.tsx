@@ -2,16 +2,20 @@ import { Gem, Gift, MessageCircleHeart, Store } from "lucide-react";
 import { useState } from "react";
 
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { IMAGES, PRODUCTS } from "@/lib/content";
+import { GALLERY_PREVIEW, IMAGES, PRODUCTS, type Shape } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { waLink } from "@/lib/whatsapp";
 
-import { ExtLink, Ornament, Reveal, SectionHeading, SiteImage, WhatsAppIcon, btnGold } from "./primitives";
+import { ExtLink, Ornament, Reveal, SectionHeading, SiteImage, WhatsAppIcon, btnGold, btnOutline } from "./primitives";
+
+const SHAPE_CLASS: Record<Shape, string> = { tall: "aspect-[4/5]", square: "aspect-square", wide: "aspect-[4/3]" };
 
 export function Gallery() {
   const { t, lang } = useLang();
   const [active, setActive] = useState<number | null>(null);
+  const [showAll, setShowAll] = useState(false);
+  const visible = showAll ? PRODUCTS : PRODUCTS.slice(0, GALLERY_PREVIEW);
   const current = active === null ? null : PRODUCTS[active];
   const currentName = current ? t.products[current.key] : "";
 
@@ -21,7 +25,7 @@ export function Gallery() {
         <SectionHeading eyebrow={t.galleryEyebrow} title={t.galleryTitle} />
 
         <div className="masonry mt-14 columns-2 lg:columns-3">
-          {PRODUCTS.map((p, i) => {
+          {visible.map((p, i) => {
             const name = t.products[p.key];
             return (
               <Reveal key={p.key} delay={(i % 3) * 80}>
@@ -35,7 +39,7 @@ export function Gallery() {
                     <SiteImage
                       image={p.image}
                       alt={name}
-                      className={cn("w-full transition duration-[1.2s] group-hover:scale-[1.04]", p.tall ? "aspect-[4/5]" : "aspect-[4/3]")}
+                      className={cn("w-full transition duration-[1.2s] group-hover:scale-[1.04]", SHAPE_CLASS[p.shape])}
                     />
                   </button>
                   <figcaption className="flex items-start justify-between gap-3 p-3 sm:p-5">
@@ -67,6 +71,22 @@ export function Gallery() {
             );
           })}
         </div>
+
+        {PRODUCTS.length > GALLERY_PREVIEW && (
+          <div className="mt-12 text-center">
+            <button
+              type="button"
+              onClick={() => {
+                if (showAll) document.getElementById("collection")?.scrollIntoView();
+                setShowAll((v) => !v);
+              }}
+              aria-expanded={showAll}
+              className={cn(btnOutline, "border-gold/60 text-charcoal hover:bg-gold/10")}
+            >
+              {showAll ? t.showFewer : `${t.showAll} (${PRODUCTS.length})`}
+            </button>
+          </div>
+        )}
       </div>
 
       <Dialog open={active !== null} onOpenChange={(o) => !o && setActive(null)}>
