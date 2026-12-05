@@ -385,9 +385,8 @@ export function Footer() {
   return (
     <footer className="border-t border-gold/25 bg-ivory px-5 pt-14 pb-28 sm:px-8 sm:pb-14">
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 text-center">
-        <a href="#top" className="flex flex-col items-center leading-none" aria-label={t.backToTop}>
-          <span className="font-serif text-2xl font-semibold tracking-[0.25em]">AC ITALIAN</span>
-          <span className="mt-1.5 text-[0.65rem] font-semibold tracking-[0.4em] text-gold-deep">COLLECTION</span>
+        <a href="#top" aria-label={t.backToTop}>
+          <img src="/brand/logo.png" alt={t.brand} width={368} height={103} loading="lazy" className="h-16 w-auto sm:h-20" />
         </a>
         <p className="max-w-md text-sm text-muted-foreground">{t.address}</p>
         <div className="flex items-center gap-3">

@@ -38,12 +38,15 @@ export function TopBar() {
       )}
     >
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-8">
-        {/* [LOGO] Text logo until the client's logo file is supplied. */}
-        <a href="#top" className="flex shrink-0 items-baseline gap-1.5 leading-none" aria-label={t.brand}>
-          <span className="font-serif text-lg font-semibold tracking-[0.2em] sm:text-2xl">AC ITALIAN</span>
-          <span className={cn("hidden text-[0.6rem] font-semibold tracking-[0.35em] min-[380px]:inline sm:text-[0.65rem]", scrolled ? "text-gold-deep" : "text-gold-soft")}>
-            COLLECTION
-          </span>
+        {/* Client logo: the light version over the dark hero, the original colours once the bar turns ivory. */}
+        <a href="#top" className="shrink-0" aria-label={t.brand}>
+          <img
+            src={scrolled ? "/brand/logo.png" : "/brand/logo-light.png"}
+            alt={t.brand}
+            width={368}
+            height={103}
+            className="h-9 w-auto sm:h-11"
+          />
         </a>
 
         <div className="flex min-w-0 items-center gap-2 sm:gap-4">
