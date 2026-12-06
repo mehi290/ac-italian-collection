@@ -3,7 +3,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Gallery, Story, Why } from "@/components/site/Collection";
 import { EnquiryForm, FloatingWhatsApp, Footer, Reviews, Social, Visit } from "@/components/site/Contact";
 import { Hero, Occasions, TopBar, TrustStrip } from "@/components/site/Header";
-import { REVIEWS } from "@/lib/content";
 import { GEO, INSTAGRAM_URL, TIKTOK_URL, WA_NUMBER } from "@/lib/whatsapp";
 
 const TITLE = "AC Italian Collection | Hand-Painted Italian Porcelain in Dubai | Jumeirah Centre";
@@ -36,12 +35,8 @@ const jsonLd = {
   ],
   areaServed: { "@type": "Country", name: "United Arab Emirates" },
   sameAs: [INSTAGRAM_URL, TIKTOK_URL],
-  review: REVIEWS.map((r) => ({
-    "@type": "Review",
-    author: { "@type": "Person", name: r.author },
-    reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 },
-    reviewBody: r.text,
-  })),
+  // No review/aggregateRating here: Google does not show star snippets for a business's own reviews
+  // on its own site, and Search Console flagged the review markup. Reviews stay visible on the page.
 };
 
 // The home route ships no og:image, so serve-time hosting can inject the
