@@ -5,8 +5,8 @@ export const WA_DISPLAY = "+971 50 152 3385";
 export const PHONE_TEL = "tel:+971501523385";
 export const INSTAGRAM_URL = "https://www.instagram.com/acitaliancollection/";
 export const TIKTOK_URL = "https://www.tiktok.com/@acitaliancollection";
-// Placeholders the owner still has to supply.
-export const GOOGLE_REVIEW_LINK = "GOOGLE_REVIEW_LINK";
+// "Write a review" link from the Google Business Profile.
+export const GOOGLE_REVIEW_LINK = "https://g.page/r/CSVV4elxXCtkEBM/review";
 export const MAPS_QUERY = "AC Italian Collection General Trading LLC, Jumeirah Centre, Dubai";
 // From the Google Business Profile (Jumeirah Centre, 21 14A St, Jumeira First).
 export const GEO = { lat: 25.230356, lng: 55.2629263 } as const;
